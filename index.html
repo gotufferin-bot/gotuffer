@@ -160,20 +160,52 @@ section{padding:96px 0}
 .chat b{display:flex;align-items:center;gap:8px;color:var(--wa)}
 
 /* ===== Hero ===== */
-.hero{padding:128px 0 0;text-align:center;overflow:hidden}
-.hero h1{max-width:680px;margin:0 auto}
+.hero{padding:104px 0 32px;text-align:center;overflow:hidden}
+.hero h1{max-width:760px;margin:0 auto}
+.hero h1>span{display:block}
+.hero h1>.rot{display:grid;justify-items:center;padding-block:4px}
+.rot span{grid-area:1/1;color:var(--c);opacity:0;transform:translateY(32px);transition:opacity 500ms var(--ease),transform 500ms var(--ease);white-space:nowrap}
+.rot span.on{opacity:1;transform:none}
+.rot span.out{opacity:0;transform:translateY(-32px)}
 .hero .sub{max-width:680px;margin:24px auto 0;color:var(--mute)}
 .hero .cta{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:32px}
-.laptop-wrap{perspective:1600px;margin:48px auto 0;max-width:960px;padding:0 24px}
+.hstage{position:relative;max-width:1200px;margin:40px auto 0;padding:0 24px}
+.glow{position:absolute;left:50%;top:8%;width:min(880px,90%);aspect-ratio:2/1;transform:translateX(-50%);pointer-events:none}
+.glow span{position:absolute;inset:0;border-radius:9999px;background:var(--c);opacity:0;filter:blur(96px);transition:opacity 900ms var(--ease)}
+.glow span.on{opacity:0.22}
+.laptop-wrap{perspective:1600px;margin:0 auto;max-width:920px;position:relative}
 .laptop{transform-origin:50% 100%;transform:rotateX(var(--tilt,22deg)) scale(var(--ls,0.9));will-change:transform}
 .lid{border-radius:24px 24px 8px 8px;background:#0B0B0B;border:1px solid var(--s4);padding:12px;box-shadow:0 64px 128px rgba(0,0,0,0.8)}
 .lid .fit{border-radius:12px}
 .lid .fit .shot{transition:opacity 800ms var(--ease)}
 .base{height:16px;margin:0 -4%;border-radius:0 0 24px 24px;background:#2A2A2A;position:relative}
 .base::after{content:"";position:absolute;left:42%;right:42%;top:0;height:8px;border-radius:0 0 8px 8px;background:#1A1A1A}
-.hero-proof{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:48px}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:9999px;background:var(--s1);border:1px solid var(--line);color:var(--mute)}
-.chip i{color:var(--ink);font-size:16px}
+/* floating cards */
+.fc{position:absolute;z-index:2;text-align:left;will-change:transform}
+.fc-in{animation:bob 6s var(--ease) infinite alternate;transition:opacity 400ms var(--ease)}
+.fc-in.swap{opacity:0}
+@keyframes bob{to{transform:translateY(-12px)}}
+.fc-g{left:0;top:14%;width:300px}
+.fc-g .fc-in{animation-duration:7s}
+.fc-wa{right:2%;top:2%;width:280px}
+.fc-wa .chat{max-width:none}
+.fc-pin{left:5%;bottom:6%}
+.fc-pin .fc-in{animation-duration:5s}
+.fc-ph{right:4%;bottom:-6%;width:160px}
+.fc-ph .phone{border-radius:32px;padding:6px}
+.fc-ph .fit{border-radius:26px}
+.mapc{display:flex;gap:12px;align-items:center;padding:12px 16px 12px 12px;border-radius:16px;background:rgba(31,31,31,0.92);border:1px solid var(--s4);box-shadow:0 24px 48px rgba(0,0,0,0.5)}
+.pin-dot{width:40px;height:40px;border-radius:9999px;background:#EA4335;color:#fff;display:grid;place-items:center;font-size:20px;flex:none}
+.open{color:var(--wa)}
+/* picker */
+.picker{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:48px}
+.picks{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.picks button,.pause{min-height:44px;padding:8px 16px;border-radius:9999px;border:1px solid var(--line);background:var(--s1);color:var(--mute);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background-color 300ms var(--ease),color 300ms var(--ease),transform 500ms var(--ease)}
+.picks button:hover,.pause:hover{background:var(--s3);color:var(--ink)}
+.picks button:active,.pause:active{transform:scale(0.98)}
+.picks button i{width:8px;height:8px;border-radius:9999px;background:var(--c);display:block}
+.picks button[aria-pressed=true]{background:var(--ink);color:#000;border-color:var(--ink)}
+.pause{width:44px;padding:0;justify-content:center;font-size:20px}
 .hero-note{margin-top:16px}
 
 /* ===== Build scene (pinned) ===== */
@@ -391,6 +423,9 @@ dialog p{color:var(--mute);margin-bottom:16px}
   .heading-2{font-size:36px;line-height:40px}
   .final{padding:48px 24px}
   .hero h1 br,.tag br{display:none}
+  .fc-g{width:240px;top:4%}
+  .fc-wa{width:240px}
+  .fc-ph{width:120px}
 }
 @media (max-width:760px){
   .nav ul,.nav .nav-cta{display:none}
@@ -412,6 +447,13 @@ dialog p{color:var(--mute);margin-bottom:16px}
   .vs-head{display:none}
   .vs-row{grid-template-columns:minmax(0,1fr);gap:8px;padding:16px 24px}
   .hero .cta .btn{width:100%}
+  .hero{padding-top:104px}
+  .hstage{padding:0 16px;margin-top:32px}
+  .fc-g,.fc-pin{display:none}
+  .glow{display:none}
+  .fc-wa{width:200px;right:8px;top:-8%}
+  .fc-ph{width:88px;right:8px}
+  .rot span{white-space:normal}
   .s-chat{display:none}
   .p-google{position:static;width:100%;margin-top:16px}
   .preview{padding-bottom:0}
@@ -424,6 +466,8 @@ dialog p{color:var(--mute);margin-bottom:16px}
   .btn:hover,.svc:hover,.tile:hover,.btn:active{transform:none}
   .panel a,.bub p,.trio span,.pin-drop,.keys{transform:none}
   .trades .row{animation:none;flex-wrap:wrap;width:auto;padding:0 16px}
+  .fc-in{animation:none}
+  .rot span{transform:none}
   .trades [aria-hidden]{display:none}
 }
 </style>
@@ -462,27 +506,34 @@ dialog p{color:var(--mute);margin-bottom:16px}
   <!-- Hero -->
   <section class="hero" id="top" aria-labelledby="h1">
     <div class="wrap">
-      <span class="kick title-3">Web design studio for growing businesses</span>
-      <h1 class="heading-1 grad" id="h1">Make your business<br> the one people find first</h1>
-      <p class="sub title-1">Business websites, Shopify stores and marketplace storefronts, designed and built for you. Tell us what you sell and get a fixed quote on WhatsApp.</p>
+      <span class="kick title-3">Websites, Shopify stores and marketplace storefronts</span>
+      <h1 class="heading-1" id="h1" aria-label="Make your business the one people find first"><span class="grad" aria-hidden="true">Make your</span><span class="rot" id="rot" aria-hidden="true"></span><span class="grad" aria-hidden="true">the one people find first</span></h1>
+      <p class="sub title-1">We design and build the site, set up Google and WhatsApp, and hand you the keys. Tell us what you sell and get a fixed quote today.</p>
       <div class="cta">
         <a class="btn btn-primary btn-lg button-md wa" href="https://wa.me/?text=Hi%20gotuffer" target="_blank" rel="noopener"><i class="ph ph-whatsapp-logo"></i>Get a free quote on WhatsApp</a>
         <span class="caption-2 mute">Fixed price before any work starts</span>
       </div>
     </div>
-    <div class="laptop-wrap" role="img" aria-label="A laptop showing sample websites designed by gotuffer, changing every few seconds">
-      <div class="laptop" id="laptop">
-        <div class="lid"><div class="fit web" id="hero-screen"></div></div>
-        <div class="base"></div>
+
+    <div class="hstage" id="hstage">
+      <div class="glow" id="glow" aria-hidden="true"></div>
+      <div class="laptop-wrap" role="img" aria-label="A laptop showing a sample website, with a search result, a customer message, a map listing and a phone store page around it">
+        <div class="laptop" id="laptop">
+          <div class="lid"><div class="fit web" id="hero-screen"></div></div>
+          <div class="base"></div>
+        </div>
       </div>
+      <div class="fc fc-g" data-d="1.4" aria-hidden="true"><div class="fc-in gcard caption-2" id="fc-g"></div></div>
+      <div class="fc fc-wa" data-d="2" aria-hidden="true"><div class="fc-in chat"><b class="caption-4"><i class="ph-fill ph-whatsapp-logo"></i><span id="fc-wa-from">New message</span></b><span class="body-6" id="fc-wa"></span></div></div>
+      <div class="fc fc-pin" data-d="1" aria-hidden="true"><div class="fc-in mapc"><span class="pin-dot"><i class="ph-fill ph-map-pin"></i></span><span><b class="title-4" id="fc-pin-name"></b><span class="caption-5 mute" style="display:block"><span class="open">Open now</span> · Directions · Call</span></span></div></div>
+      <div class="fc fc-ph" data-d="2.6" aria-hidden="true"><div class="fc-in phone"><div class="fit" id="fc-ph"></div></div></div>
     </div>
+
     <div class="wrap">
-      <ul class="hero-proof caption-4" aria-label="What we build">
-        <li class="chip"><i class="ph ph-browser"></i>Business websites</li>
-        <li class="chip"><i class="ph ph-storefront"></i>Shopify stores</li>
-        <li class="chip"><i class="ph ph-package"></i>Marketplace storefronts</li>
-        <li class="chip"><i class="ph ph-fingerprint"></i>Online identity</li>
-      </ul>
+      <div class="picker" role="group" aria-label="Choose a sample business">
+        <div class="picks title-4" id="picks"></div>
+        <button type="button" class="pause" id="pause" aria-label="Pause the rotating samples" aria-pressed="false"><i class="ph ph-pause"></i></button>
+      </div>
       <p class="hero-note caption-5 mute">Sample concepts shown, not client projects</p>
     </div>
   </section>
@@ -782,11 +833,11 @@ const checks = arr => arr.map(t => `<li><i class="ph ph-check"></i><span class="
 
 /* ===== Sample business themes (fictional, for previews only) ===== */
 const THEMES = {
-  cafe:   {label:'Cafe',          name:'Brew Lane',           kick:'Coffee and bakes',  tag:'Fresh coffee and warm bakes, every day', cta:'See the menu', b:'#1B130E', i:'#F4E9DC', a:'#D9822B', items:['Cold brew','Croissant','Cardamom bun'], buy:'Order ahead', price:'₹ 180', needs:['Menu with prices and photos','Opening hours and a map pin','Table booking or order ahead button','Reviews from Google shown on the page']},
-  clinic: {label:'Clinic',        name:'Smile Studio Dental', kick:'Dental care',       tag:'Gentle dental care, booked in a minute', cta:'Book a visit', b:'#0E1A1F', i:'#E6F4F1', a:'#2BB3A3', items:['Checkups','Braces','Whitening'], buy:'Book a slot', price:'Today 5:30 pm', needs:['Appointment booking with open slots','Doctors, timings and fees made clear','Directions and parking details','A quick call or WhatsApp button for urgent questions']},
-  fashion:{label:'Fashion brand', name:'Indigo Thread',       kick:'New season',        tag:'Handblock printed cotton, made in small batches', cta:'Shop new drops', b:'#121426', i:'#ECEBFF', a:'#6C7BFF', items:['Kurtas','Dresses','Scarves'], buy:'Add to cart', price:'₹ 1,490', needs:['Product pages with close up photos and size guides','Secure checkout with UPI and cards','Shipping and returns spelled out','Collections for each new drop']},
-  sweets: {label:'Sweet shop',    name:'Kesar and Co.',       kick:'Since 1987',        tag:'Sweets made fresh every morning', cta:'Order a box', b:'#2A1F12', i:'#F2E6D0', a:'#E8A33D', items:['Kaju katli','Rose gulkand','Motichoor'], buy:'Add to cart', price:'₹ 649', needs:['Gift boxes and festival orders taken ahead','Delivery areas and cut off times','Fresh daily specials on the home page','Bulk and corporate order enquiries']},
-  salon:  {label:'Salon',         name:'Mira Salon',          kick:'Hair, skin, nails', tag:'Look your best, by people who listen', cta:'Book a slot', b:'#1E1218', i:'#F8E8EE', a:'#E0668F', items:['Haircut','Facial','Manicure'], buy:'Book now', price:'Sat 11:00 am', needs:['Services with prices on one screen','Slot booking by stylist','Before and after gallery','Offers and packages for regulars']}
+  cafe:   {label:'Cafe',          name:'Brew Lane',           kick:'Coffee and bakes',  tag:'Fresh coffee and warm bakes, every day', cta:'See the menu', b:'#1B130E', i:'#F4E9DC', a:'#D9822B', items:['Cold brew','Croissant','Cardamom bun'], buy:'Order ahead', price:'₹ 180', word:'cafe', ask:'Can I book a table for four at 7?', who:'Rohan', needs:['Menu with prices and photos','Opening hours and a map pin','Table booking or order ahead button','Reviews from Google shown on the page']},
+  clinic: {label:'Clinic',        name:'Smile Studio Dental', kick:'Dental care',       tag:'Gentle dental care, booked in a minute', cta:'Book a visit', b:'#0E1A1F', i:'#E6F4F1', a:'#2BB3A3', items:['Checkups','Braces','Whitening'], buy:'Book a slot', price:'Today 5:30 pm', word:'clinic', ask:'Any slot for a cleaning tomorrow?', who:'Meera', needs:['Appointment booking with open slots','Doctors, timings and fees made clear','Directions and parking details','A quick call or WhatsApp button for urgent questions']},
+  fashion:{label:'Fashion brand', name:'Indigo Thread',       kick:'New season',        tag:'Handblock printed cotton, made in small batches', cta:'Shop new drops', b:'#121426', i:'#ECEBFF', a:'#6C7BFF', items:['Kurtas','Dresses','Scarves'], buy:'Add to cart', price:'₹ 1,490', word:'label', ask:'Is the indigo kurta in size M?', who:'Ananya', needs:['Product pages with close up photos and size guides','Secure checkout with UPI and cards','Shipping and returns spelled out','Collections for each new drop']},
+  sweets: {label:'Sweet shop',    name:'Kesar and Co.',       kick:'Since 1987',        tag:'Sweets made fresh every morning', cta:'Order a box', b:'#2A1F12', i:'#F2E6D0', a:'#E8A33D', items:['Kaju katli','Rose gulkand','Motichoor'], buy:'Add to cart', price:'₹ 649', word:'sweet shop', ask:'Do you have kaju katli boxes for Diwali?', who:'Kabir', needs:['Gift boxes and festival orders taken ahead','Delivery areas and cut off times','Fresh daily specials on the home page','Bulk and corporate order enquiries']},
+  salon:  {label:'Salon',         name:'Mira Salon',          kick:'Hair, skin, nails', tag:'Look your best, by people who listen', cta:'Book a slot', b:'#1E1218', i:'#F8E8EE', a:'#E0668F', items:['Haircut','Facial','Manicure'], buy:'Book now', price:'Sat 11:00 am', word:'salon', ask:'Can I get a haircut at 5 today?', who:'Isha', needs:['Services with prices on one screen','Slot booking by stylist','Before and after gallery','Offers and packages for regulars']}
 };
 const COLORS = ['#D9822B','#2BB3A3','#6C7BFF','#E8A33D','#E0668F','#5BBF5B'];
 const slug = s => (s.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'') || 'yourbusiness').slice(0,24);
@@ -809,13 +860,60 @@ const googleHTML = c => `<div class="gsearch"><i class="ph ph-magnifying-glass">
 const fitObs = new ResizeObserver(es => es.forEach(e => e.target.style.setProperty('--k', e.contentRect.width / (+e.target.dataset.w))));
 const mount = (el, html, w) => { el.dataset.w = w; el.innerHTML = `<div class="shot">${html}</div>`; fitObs.observe(el); return el.firstChild; };
 
-/* ===== Hero laptop: cycles sample sites ===== */
+/* ===== Hero: rotating business, laptop, floating cards ===== */
 const heroScreen = $('hero-screen'); heroScreen.dataset.w = 960; fitObs.observe(heroScreen);
 const order = ['sweets','cafe','fashion','clinic','salon'];
 heroScreen.innerHTML = order.map((k,i) => `<div class="shot" style="opacity:${i?0:1}">${siteHTML(THEMES[k])}</div>`).join('');
 const shots = [...heroScreen.children];
+$('rot').innerHTML = order.map((k,i) => `<span style="--c:${THEMES[k].a}"${i?'':' class="on"'}>${THEMES[k].word}</span>`).join('');
+const rotWords = [...$('rot').children];
+$('glow').innerHTML = order.map((k,i) => `<span style="--c:${THEMES[k].a}"${i?'':' class="on"'}></span>`).join('');
+const glows = [...$('glow').children];
+$('picks').innerHTML = order.map((k,i) => `<button type="button" style="--c:${THEMES[k].a}" aria-pressed="${!i}"><i></i>${THEMES[k].label}</button>`).join('');
+const picks = [...$('picks').children];
+const fcPhone = mount($('fc-ph'), '', 280);
+const swapEls = [...document.querySelectorAll('.hstage .fc-in')];
+const fillCards = c => {
+  $('fc-g').innerHTML = googleHTML(c);
+  $('fc-wa-from').textContent = c.who + ' on WhatsApp';
+  $('fc-wa').textContent = c.ask;
+  $('fc-pin-name').textContent = c.name;
+  fcPhone.innerHTML = phoneHTML(c);
+};
 let hi = 0;
-if (!reduce) setInterval(() => { shots[hi].style.opacity = 0; hi = (hi + 1) % shots.length; shots[hi].style.opacity = 1; }, 3200);
+fillCards(THEMES[order[0]]);
+const showHero = n => {
+  if (n === hi) return;
+  shots[hi].style.opacity = 0; shots[n].style.opacity = 1;
+  rotWords.forEach((w,i) => { w.classList.toggle('out', i === hi); w.classList.toggle('on', i === n); });
+  glows.forEach((g,i) => g.classList.toggle('on', i === n));
+  picks.forEach((b,i) => b.setAttribute('aria-pressed', i === n));
+  swapEls.forEach(e => e.classList.add('swap'));
+  setTimeout(() => { fillCards(THEMES[order[n]]); swapEls.forEach(e => e.classList.remove('swap')); }, reduce ? 0 : 400);
+  hi = n;
+};
+let paused = reduce, heroVisible = true, timer = null;
+const tick = () => { if (!paused && heroVisible && !document.hidden) showHero((hi + 1) % order.length); };
+const restart = () => { clearInterval(timer); timer = setInterval(tick, 3600); };
+const setPaused = p => { paused = p; $('pause').setAttribute('aria-pressed', p); $('pause').setAttribute('aria-label', p ? 'Play the rotating samples' : 'Pause the rotating samples'); $('pause').innerHTML = `<i class="ph ${p ? 'ph-play' : 'ph-pause'}"></i>`; };
+setPaused(paused);
+$('pause').addEventListener('click', () => { setPaused(!paused); restart(); });
+picks.forEach((b,i) => b.addEventListener('click', () => { showHero(i); restart(); }));
+const heroVisObs = new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; });
+heroVisObs.observe($('hstage'));
+restart();
+
+/* Floating cards drift with the pointer and with scroll (transform only) */
+const fcs = [...document.querySelectorAll('.hstage .fc')];
+let mx = 0, my = 0;
+if (!reduce && matchMedia('(pointer: fine)').matches) {
+  $('top').addEventListener('pointermove', e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; requestAnimationFrame(moveCards); });
+}
+const moveCards = () => {
+  if (reduce) return;
+  const top = $('hstage').getBoundingClientRect().top;
+  fcs.forEach(f => { const d = +f.dataset.d; f.style.transform = `translate(${(mx * 16 * d).toFixed(1)}px, ${(my * 12 * d + Math.min(0, top - innerHeight * 0.5) * 0.06 * d).toFixed(1)}px)`; });
+};
 
 /* ===== Build scene ===== */
 const sceneTheme = THEMES.cafe;
@@ -1020,6 +1118,7 @@ const frame = () => {
     laptop.style.setProperty('--tilt', (22 * (1 - p)).toFixed(2) + 'deg');
     laptop.style.setProperty('--ls', (0.9 + 0.1 * p).toFixed(3));
   }
+  moveCards();
   const sr = sceneSec.getBoundingClientRect();
   const sp = clamp(-sr.top / (sr.height - vh));
   meter.style.setProperty('--p', sp.toFixed(3));

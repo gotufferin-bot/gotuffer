@@ -344,6 +344,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .gal figure{display:grid;gap:12px}
 .gal .browser{box-shadow:none;transition:transform 500ms var(--ease)}
 .gal figure:hover .browser{transform:translateY(-4px)}
+.gal .shot{display:block;border-radius:16px;text-decoration:none;color:inherit}
+.gal .shot:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.gal .browser img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.gal figure:hover .browser img{opacity:.92}
 .gal figcaption{display:flex;justify-content:space-between;gap:8px}
 
 /* ===== Comparison ===== */
@@ -626,13 +630,6 @@ dialog p{color:var(--mute);margin-bottom:16px}
     <div class="rail" id="rail" tabindex="0" aria-label="Services, use left and right arrows to browse"></div>
   </section>
 
-  <!-- Tagline reveal -->
-  <section class="tagline" aria-label="Our promise">
-    <div class="wrap">
-      <p class="tag heading-2" id="tag">Your customers are already searching.<br> We make sure they find you, like what they see, and message you.</p>
-    </div>
-  </section>
-
   <!-- Bento -->
   <section id="features" aria-labelledby="feat-h">
     <div class="wrap">
@@ -692,7 +689,7 @@ dialog p{color:var(--mute);margin-bottom:16px}
       <div class="head rv">
         <span class="kick title-4">Sample concepts</span>
         <h2 class="heading-2" id="work-h">A look for every kind of business</h2>
-        <p class="body-3 mute">Concepts drawn by gotuffer to show range. Real client projects will appear here as they launch.</p>
+        <p class="body-3 mute">Concept sites built by gotuffer for made up businesses, to show range. Open one to look around. Real client projects will appear here as they launch.</p>
       </div>
       <div class="gal rv" id="gal"></div>
     </div>
@@ -727,18 +724,6 @@ dialog p{color:var(--mute);margin-bottom:16px}
         <span><i class="ph ph-eye"></i>Approve the design before we build</span>
         <span><i class="ph ph-key"></i>Your domain, your accounts, your files</span>
       </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq" aria-labelledby="faq-h">
-    <div class="wrap faq">
-      <div class="rv">
-        <span class="kick title-4">FAQ</span>
-        <h2 class="heading-3" id="faq-h">Questions business owners ask us</h2>
-        <p class="body-3 mute" style="margin-top:16px">Something else on your mind? Ask it on WhatsApp and you will get a straight answer.</p>
-      </div>
-      <dl id="faqs"></dl>
     </div>
   </section>
 
@@ -786,6 +771,18 @@ dialog p{color:var(--mute);margin-bottom:16px}
       </div>
     </div>
   </section>
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-h">
+    <div class="wrap faq">
+      <div class="rv">
+        <span class="kick title-4">FAQ</span>
+        <h2 class="heading-3" id="faq-h">Questions business owners ask us</h2>
+        <p class="body-3 mute" style="margin-top:16px">Something else on your mind? Ask it on WhatsApp and you will get a straight answer.</p>
+      </div>
+      <dl id="faqs"></dl>
+    </div>
+  </section>
+
 </main>
 
 <a class="sticky-wa btn btn-wa button-md wa" id="sticky" href="https://wa.me/?text=Hi%20gotuffer" target="_blank" rel="noopener"><i class="ph ph-whatsapp-logo"></i>Get a free quote</a>
@@ -1014,10 +1011,13 @@ const chip = ([ic,t], hide) => `<span${hide?' aria-hidden="true"':''}><i class="
 $('trades').innerHTML = tradeRows.map((r,i) => `<div class="row${i?' rev':''}">${r.map(x=>chip(x)).join('')}${r.map(x=>chip(x,1)).join('')}</div>`).join('');
 
 /* ===== Gallery ===== */
-$('gal').innerHTML = ['fashion','clinic','salon'].map(k => { const c = THEMES[k]; return `
-  <figure><div class="browser"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url caption-5">${slug(c.name)}.in</span></div><div class="fit web" data-g="${k}"></div></div>
-  <figcaption><span class="title-4">${esc(c.name)}</span><span class="caption-5 mute">Sample ${esc(c.label.toLowerCase())}</span></figcaption></figure>`; }).join('');
-document.querySelectorAll('[data-g]').forEach(el => mount(el, siteHTML(THEMES[el.dataset.g]), 960));
+$('gal').innerHTML = [
+  ['brew-lane','brew','Brew Lane','Cafe website','brewlane.in','Brew Lane cafe homepage with an order ahead button, opening hours and today\'s menu'],
+  ['indigo-thread','indigo','Indigo Thread','Shopify fashion store','indigothread.in','Indigo Thread fashion store homepage with a winter edit banner, drop countdown and new arrivals'],
+  ['mira-salon','mira','Mira Salon','Salon booking site','mirasalon.in','Mira Salon homepage with open booking slots, service prices and Google rating']
+].map(([f,img,name,kind,url,alt]) => `
+  <figure><a class="shot" href="concepts/${f}.html" target="_blank" rel="noopener" aria-label="Open the ${esc(name)} concept site in a new tab"><div class="browser"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url caption-5">${url}</span></div><img src="img/${img}.jpg" alt="${esc(alt)}" width="1440" height="900" loading="lazy" decoding="async"></div></a>
+  <figcaption><span class="title-4">${esc(name)}</span><span class="caption-5 mute">${esc(kind)} · concept <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></figcaption></figure>`).join('');
 
 /* ===== Comparison ===== */
 const vs = [
@@ -1090,12 +1090,6 @@ const navObs = new IntersectionObserver(es => es.forEach(e => {
 const rvObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rvObs.unobserve(e.target); } }), {threshold:0.15});
 document.querySelectorAll('.rv').forEach(el => reduce ? el.classList.add('in') : rvObs.observe(el));
 
-/* ===== Tagline words ===== */
-const tag = $('tag');
-tag.innerHTML = tag.innerHTML.split(/(<br>)/).map(part => part === '<br>' ? part : part.split(/(\s+)/).map(w => w.trim() ? `<span class="w">${w}</span>` : w).join('')).join('');
-const words = [...tag.querySelectorAll('.w')];
-if (reduce) words.forEach(w => w.classList.add('on'));
-
 /* ===== Sticky WhatsApp ===== */
 const sticky = $('sticky');
 let pastHero = false, atEnd = false;
@@ -1123,11 +1117,6 @@ const frame = () => {
   const sp = clamp(-sr.top / (sr.height - vh));
   meter.style.setProperty('--p', sp.toFixed(3));
   setStage(Math.min(3, Math.floor(sp * 4)));
-  if (!reduce) {
-    const tr = tag.getBoundingClientRect();
-    const n = Math.round(clamp((vh * 0.65 - tr.top) / (tr.height + vh * 0.2)) * words.length);
-    words.forEach((w,i) => w.classList.toggle('on', i < n));
-  }
   const fr = flowEl.getBoundingClientRect();
   flowLine.style.setProperty('--p', clamp((vh * 0.8 - fr.top) / (fr.height + vh * 0.3)).toFixed(3));
 };

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brew Lane · a gotuffer concept site</title>
+<meta name="description" content="Brew Lane is a sample cafe website designed by gotuffer to show what a small business site can look like.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--bg:#F6EFE4;--ink:#2B1D14;--mute:#7A6455;--card:#FFF9F0;--acc:#B5592D;--ease:cubic-bezier(0.22,1,0.36,1)}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:24px 0}
+.logo{display:flex;align-items:center;gap:8px;font-size:20px;line-height:28px;font-weight:700;letter-spacing:-0.02em}
+.logo i{width:32px;height:32px;border-radius:9999px;background:var(--ink);display:grid;place-items:center}
+.logo i::after{content:"";width:12px;height:16px;border-radius:6px 6px 8px 8px;background:var(--bg)}
+.links{display:flex;gap:32px;font-size:14px;line-height:20px;font-weight:500;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:9999px;background:var(--ink);color:var(--bg);font-size:16px;line-height:24px;font-weight:600;transition:transform 300ms var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn.sm{padding:8px 16px;font-size:14px;line-height:20px}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(43,29,20,.25)}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center;padding:32px 0 64px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;line-height:20px;font-weight:600;color:var(--acc)}
+.tag::before{content:"";width:8px;height:8px;border-radius:9999px;background:#3E9B5B;box-shadow:0 0 0 4px rgba(62,155,91,.18)}
+h1{font-size:72px;line-height:1;font-weight:700;letter-spacing:-0.04em;margin:16px 0 24px;text-wrap:balance}
+.lead{font-size:18px;line-height:28px;color:var(--mute);max-width:440px;text-wrap:pretty}
+.cta{display:flex;gap:12px;margin-top:32px}
+.meta{display:flex;gap:32px;margin-top:48px;font-size:14px;line-height:20px;color:var(--mute)}
+.meta b{display:block;color:var(--ink);font-size:20px;line-height:28px;font-weight:700}
+.pic{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:5/4}
+.pic img{width:100%;height:100%;object-fit:cover}
+.float{position:absolute;left:24px;bottom:24px;background:var(--card);border-radius:16px;padding:12px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 12px 32px rgba(43,29,20,.18)}
+.float img{width:48px;height:48px;border-radius:12px;object-fit:cover}
+.float small{display:block;font-size:12px;line-height:16px;color:var(--mute)}
+.float strong{font-size:14px;line-height:20px}
+h2{font-size:36px;line-height:40px;font-weight:700;letter-spacing:-0.03em}
+.row{display:flex;justify-content:space-between;align-items:end;margin-bottom:24px}
+.menu{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-bottom:80px}
+.item{background:var(--card);border-radius:20px;padding:8px;transition:transform 500ms var(--ease)}
+.item:hover{transform:translateY(-4px)}
+.item img{border-radius:12px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.item>div{padding:12px 8px 8px;display:flex;justify-content:space-between;align-items:start;gap:8px}
+.item span{white-space:nowrap}
+.item h3{font-size:16px;line-height:24px;font-weight:600}
+.item p{font-size:14px;line-height:20px;color:var(--mute)}
+.item span{font-size:16px;line-height:24px;font-weight:700}
+.visit{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;padding-bottom:80px}
+.visit .pic{aspect-ratio:auto;min-height:360px}
+.box{background:var(--ink);color:var(--bg);border-radius:24px;padding:40px;display:grid;align-content:space-between;gap:32px}
+.box dl{display:grid;grid-template-columns:auto 1fr;gap:12px 24px;font-size:16px;line-height:24px}
+.box dt{opacity:.6}
+.box .btn{background:var(--bg);color:var(--ink);justify-self:start}
+footer{padding:32px 0 48px;font-size:14px;line-height:20px;color:var(--mute);display:flex;justify-content:space-between}
+.badge{position:fixed;right:16px;bottom:16px;background:#000;color:#fff;font-size:12px;line-height:16px;font-weight:600;padding:8px 12px;border-radius:9999px;z-index:9}
+@media (max-width:900px){.wrap{padding:0 24px}.links{display:none}.hero,.visit{grid-template-columns:1fr}h1{font-size:48px}.menu{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#"><i></i>Brew Lane</a>
+    <div class="links"><a href="#menu">Menu</a><a href="#visit">Visit us</a><a href="#menu">Beans to take home</a><a href="#visit">Events</a></div>
+    <a class="btn sm" href="#menu">Order ahead</a>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <span class="tag">Open now · until 10 pm</span>
+      <h1>Slow coffee and warm bakes on the corner</h1>
+      <p class="lead">Single origin pour overs, a croissant that shatters properly, and a window seat with your name on it.</p>
+      <div class="cta"><a class="btn" href="#menu">Order ahead</a><a class="btn ghost" href="#visit">Get directions</a></div>
+      <div class="meta"><div><b>4.8 ★</b>on Google</div><div><b>7:30 am</b>first pour</div><div><b>12 min</b>pickup time</div></div>
+    </div>
+    <div class="pic">
+      <img src="img/cafe_counter.jpg" alt="Baristas at a busy cafe counter" width="1280" height="855">
+      <div class="float"><img src="img/cafe_latte.jpg" alt=""><div><small>Today's special</small><strong>Hazelnut flat white · ₹ 215</strong></div></div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="row"><h2>On the counter today</h2><a class="btn ghost sm" href="#menu">Full menu</a></div>
+    <div class="menu">
+      <article class="item"><img src="img/cafe_latte.jpg" alt="Latte art in a white cup"><div><div><h3>House latte</h3><p>Oat or whole milk</p></div><span>₹ 185</span></div></article>
+      <article class="item"><img src="img/cafe_iced.jpg" alt="Cold brew over ice in a glass jar"><div><div><h3>Cold brew</h3><p>18 hour steep</p></div><span>₹ 230</span></div></article>
+      <article class="item"><img src="img/cafe_cookies.jpg" alt="Coffee with chocolate chip cookies"><div><div><h3>Cookie and coffee</h3><p>Our afternoon pair</p></div><span>₹ 265</span></div></article>
+      <article class="item"><img src="img/cafe_bread.jpg" alt="Fresh loaves on a bakery counter"><div><div><h3>Sourdough loaf</h3><p>Out of the oven at 7</p></div><span>₹ 310</span></div></article>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="pic"><img src="img/cafe_windows.jpg" alt="Arched windows and green booth seating"></div>
+    <div class="box">
+      <h2>Come sit a while</h2>
+      <dl><dt>Where</dt><dd>14 Lane Road, near the old clock tower</dd><dt>Hours</dt><dd>7:30 am to 10 pm, every day</dd><dt>Wifi</dt><dd>Yes, and plenty of plugs</dd></dl>
+      <a class="btn" href="#visit">Open in Maps</a>
+    </div>
+  </section>
+
+  <footer><span>© Brew Lane</span><span>Sample concept site designed by gotuffer</span></footer>
+</div>
+<a class="badge" href="../">Concept by gotuffer</a>
+</body>
+</html>

@@ -408,6 +408,8 @@ dialog{max-width:560px;width:calc(100% - 32px);border-radius:24px;background:var
 dialog::backdrop{background:rgba(0,0,0,0.7)}
 dialog h2{margin-bottom:16px}
 dialog p{color:var(--mute);margin-bottom:16px}
+dialog{max-height:calc(100dvh - 64px);overflow-y:auto}
+dialog p b{color:var(--ink);font-weight:600}
 
 /* Scroll reveal */
 .js .rv{opacity:0;transform:translateY(32px);transition:opacity 700ms var(--ease),transform 700ms var(--ease)}
@@ -803,12 +805,19 @@ dialog p{color:var(--mute);margin-bottom:16px}
 <dialog id="privacy" aria-labelledby="pv-h">
   <h2 class="heading-5" id="pv-h">Privacy policy</h2>
   <p class="body-6">This page sets no cookies and runs no tracking. The preview and the quote form do not send anything to us. They only prepare a WhatsApp message on your device, and nothing is shared until you press send in WhatsApp.</p>
-  <p class="body-6">Messages you send us on WhatsApp are used only to reply to you and prepare your quote. <span class="tbd">{{privacy_contact}}</span></p>
+  <p class="body-6">Messages you send us on WhatsApp are used only to reply to you and prepare your quote. To see or delete what you have sent us, message us on WhatsApp and we will do it within 7 days.</p>
   <button class="btn btn-ghost button-sm" type="button" data-close>Close</button>
 </dialog>
 <dialog id="terms" aria-labelledby="tm-h">
   <h2 class="heading-5" id="tm-h">Terms</h2>
-  <p class="body-6"><span class="tbd">{{terms}}</span></p>
+  <p class="body-6"><b>Quotes.</b> Every project starts with a written quote that lists the pages, features and delivery date. Work outside that list is quoted separately before we start it.</p>
+  <p class="body-6"><b>Payment.</b> 50% is due to begin and 50% before the site goes live. The first payment reserves your slot and covers design work, so it is not refundable once the design has started.</p>
+  <p class="body-6"><b>Revisions.</b> Two rounds of changes are included at the design stage and one round after the build. Further rounds are billed at an agreed rate.</p>
+  <p class="body-6"><b>Ownership.</b> Once the final payment is made, the design, content and code belong to you. Domain, hosting and store subscriptions are registered in your name and billed to you directly by those providers.</p>
+  <p class="body-6"><b>Your content.</b> You confirm you have the right to use the logos, photos and text you send us. Stock images we add are licensed for commercial use.</p>
+  <p class="body-6"><b>Timelines.</b> Delivery dates assume we receive your content and feedback on time. Delays on either side move the date by the same amount.</p>
+  <p class="body-6"><b>Results.</b> We build for speed, search basics and easy contact, but we cannot guarantee rankings, traffic or sales, since those depend on Google, marketplaces and your market.</p>
+  <p class="body-6"><b>Showcase.</b> We may show your finished site in our portfolio unless you ask us not to.</p>
   <button class="btn btn-ghost button-sm" type="button" data-close>Close</button>
 </dialog>
 
@@ -1033,9 +1042,9 @@ $('vs-rows').innerHTML = vs.map(([k,a,b]) => `
 
 /* ===== Pricing (fill the placeholders with your prices) ===== */
 const plans = [
-  {t:'Business website', inr:['₹14,999','₹24,999'], usd:['$399','$699'], f:['Up to 5 pages','Google Business Profile setup','WhatsApp and call buttons','{{site_extras}}']},
-  {t:'Shopify store', pop:1, inr:['₹24,999','₹39,999'], usd:['$699','$999'], f:['Custom theme design','Up to {{product_count}} products added','Payments and shipping set up','{{store_extras}}']},
-  {t:'Marketplace storefront', inr:['₹13,999','₹20,999'], usd:['$349','$549'], f:['Up to {{listing_count}} listings','Titles and descriptions written','Brand store page where available','{{market_extras}}']}
+  {t:'Business website', inr:['₹14,999','₹24,999'], usd:['$399','$699'], f:['Up to 5 pages','Google Business Profile setup','WhatsApp and call buttons','Contact form and Google Maps on your site']},
+  {t:'Shopify store', pop:1, inr:['₹24,999','₹39,999'], usd:['$699','$999'], f:['Custom theme design','Up to 25 products added','Payments and shipping set up','Order and inventory training call']},
+  {t:'Marketplace storefront', inr:['₹13,999','₹20,999'], usd:['$349','$549'], f:['Up to 20 listings','Titles and descriptions written','Brand store page where available','Set up on one marketplace of your choice']}
 ];
 let currency = 'inr';
 const renderPlans = () => { $('plans').innerHTML = plans.map(p => `
@@ -1062,8 +1071,8 @@ const faqs = [
   ['Should I get a Shopify store or a regular website?', 'If you sell products online and want orders, payments and stock in one place, choose Shopify. If customers mostly call, visit or book with you, a business website is simpler and costs less. We will recommend one on the first chat.'],
   ['Can you put my products on Amazon or Flipkart?', 'Yes. We help set up your seller presence, write listings for marketplace search, and build your brand store page where the marketplace offers one. Marketplace fees and approvals are set by each platform.'],
   ['Do you work with businesses outside India?', 'Yes. We work over WhatsApp, video calls and email, and quote in rupees or US dollars.'],
-  ['How do payments work?', '{{payment_terms}}'],
-  ['What happens after the site goes live?', 'You get a walkthrough so you can update text, photos and products yourself. {{support_terms}}']
+  ['How do payments work?', '50% to start and 50% before the site goes live. In India you can pay by UPI, bank transfer or card. International clients pay by bank transfer or PayPal. You get an invoice for every payment.'],
+  ['What happens after the site goes live?', 'You get a walkthrough so you can update text, photos and products yourself. You also get 30 days of free fixes and small text or photo changes after launch. After that, you can pick a monthly care plan or pay per change, whichever suits you.']
 ];
 $('faqs').innerHTML = faqs.map(([q,a]) => `<details><summary class="title-3">${q}<i class="ph ph-plus" aria-hidden="true"></i></summary><p class="body-6">${tbd(a)}</p></details>`).join('');
 $('faq-schema').textContent = JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',

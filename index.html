@@ -464,6 +464,16 @@ dialog p b{color:var(--ink);font-weight:600}
   .p-google{position:static;width:100%;margin-top:16px}
   .preview{padding-bottom:0}
   .p-phone{display:none}
+  /* Phones: shorter pinned scene, preview stays in view while you edit it */
+  .scene{height:300vh}
+  .studio{gap:16px}
+  .studio>div:last-child{order:-1;position:sticky;top:84px;z-index:3;background:#000;margin:0 -16px;padding:8px 16px 16px}
+  .studio .p-google,.studio .p-note{display:none}
+  /* Phones: tighter cards */
+  .svc{padding:24px;min-height:0;border-radius:24px}
+  .svc .ill{height:120px}
+  .tile,.flow li,.plan{padding:24px;border-radius:24px}
+  .foot nav{margin-left:-12px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:200ms!important;transition-delay:0ms!important}
@@ -1101,12 +1111,14 @@ document.querySelectorAll('.rv').forEach(el => reduce ? el.classList.add('in') :
 
 /* ===== Sticky WhatsApp ===== */
 const sticky = $('sticky');
-let pastHero = false, atEnd = false;
-const updSticky = () => sticky.classList.toggle('show', pastHero && !atEnd);
+let pastHero = false, atEnd = false, inTry = false;
+const updSticky = () => sticky.classList.toggle('show', pastHero && !atEnd && !inTry);
 const heroObs = new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting && e.boundingClientRect.top < 0; updSticky(); });
 heroObs.observe(document.querySelector('.hero .cta'));
 const endObs = new IntersectionObserver(([e]) => { atEnd = e.isIntersecting; updSticky(); });
 endObs.observe($('contact'));
+const tryObs = new IntersectionObserver(([e]) => { inTry = e.isIntersecting; updSticky(); }, {rootMargin:'-30% 0px -30% 0px'});
+tryObs.observe(document.querySelector('#try .studio'));
 
 /* ===== One scroll loop, throttled with requestAnimationFrame ===== */
 const laptop = $('laptop'), flowLine = $('flow-line'), flowEl = $('flow');

@@ -115,7 +115,7 @@ section{padding:96px 0}
 .mk-hero{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;flex:1}
 .mk-hero>div:first-child{display:grid;gap:24px}
 .mk-kick{font-size:14px;line-height:20px;font-weight:500;opacity:0.7;width:max-content}
-.mk-hero h4{text-wrap:balance;font-size:48px;line-height:48px;font-weight:600;letter-spacing:-0.02em}
+.mk-hero .mk-h{display:block;text-wrap:balance;font-size:48px;line-height:48px;font-weight:600;letter-spacing:-0.02em}
 .mk-art{position:relative;height:100%;min-height:240px}
 .mk-art .o1{position:absolute;right:24px;top:8px;width:240px;height:240px;border-radius:9999px;background:var(--a);box-shadow:inset -32px -32px 0 rgba(0,0,0,0.2);transition:background-color 500ms var(--ease)}
 .mk-art .o2{position:absolute;right:200px;bottom:0;width:120px;height:120px;border-radius:24px;background:var(--i);opacity:0.14}
@@ -376,7 +376,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 
 /* ===== FAQ ===== */
 .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px}
-.faq dl{margin:0;display:grid;gap:8px}
+#faqs{margin:0;display:grid;gap:8px}
 details{border-radius:16px;background:var(--s1);border:1px solid var(--line);transition:background-color 300ms var(--ease)}
 details[open]{background:var(--s2)}
 summary{list-style:none;cursor:pointer;padding:16px 24px;display:flex;justify-content:space-between;gap:16px;align-items:center;border-radius:16px;min-height:44px}
@@ -791,7 +791,7 @@ dialog p b{color:var(--ink);font-weight:600}
         <h2 class="heading-3" id="faq-h">Questions business owners ask us</h2>
         <p class="body-3 mute" style="margin-top:16px">Something else on your mind? Ask it on WhatsApp and you will get a straight answer.</p>
       </div>
-      <dl id="faqs"></dl>
+      <div id="faqs"></div>
     </div>
   </section>
 
@@ -801,7 +801,7 @@ dialog p b{color:var(--ink);font-weight:600}
 
 <footer>
   <div class="wrap foot">
-    <a class="logo" href="#top" aria-label="Back to top"><span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 32 32"><path d="M23 10a9 9 0 1 0 2 9.5h-8" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/></svg></span><b class="title-3">gotuffer</b></a>
+    <a class="logo" href="#top" aria-label="gotuffer, back to top"><span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 32 32"><path d="M23 10a9 9 0 1 0 2 9.5h-8" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/></svg></span><b class="title-3">gotuffer</b></a>
     <nav aria-label="Footer">
       <button type="button" data-open="privacy">Privacy policy</button>
       <button type="button" data-open="terms">Terms</button>
@@ -861,7 +861,7 @@ const vars = c => `--b:${c.b};--i:${c.i};--a:${c.a}`;
 
 const siteHTML = c => `<div class="mk" style="${vars(c)}">
   <div class="mk-nav"><span class="mk-logo"><i></i>${esc(c.name)}</span><span class="mk-links"><span>Home</span><span>${esc(c.items[0])}</span><span>Contact</span></span><span class="mk-btn">${esc(c.cta)}</span></div>
-  <div class="mk-hero"><div><span class="mk-kick">${esc(c.kick)}</span><h4>${esc(c.tag)}</h4><span class="mk-btn big">${esc(c.cta)}</span></div><div class="mk-art"><span class="o1"></span><span class="o2"></span><span class="o3"></span></div></div>
+  <div class="mk-hero"><div><span class="mk-kick">${esc(c.kick)}</span><strong class="mk-h">${esc(c.tag)}</strong><span class="mk-btn big">${esc(c.cta)}</span></div><div class="mk-art"><span class="o1"></span><span class="o2"></span><span class="o3"></span></div></div>
   <div class="mk-row">${c.items.map(t => `<div class="mk-card"><span></span><b>${esc(t)}</b></div>`).join('')}</div>
 </div>`;
 const phoneHTML = c => `<div class="pm" style="${vars(c)}">

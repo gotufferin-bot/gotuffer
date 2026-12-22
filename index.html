@@ -675,7 +675,7 @@ dialog p{color:var(--mute);margin-bottom:16px}
     <div class="wrap">
       <div class="head rv">
         <span class="kick title-4">Working together</span>
-        <h2 class="heading-2" id="process-h">Three steps, about <span class="tbd">{{client_hours}}</span> of your time</h2>
+        <h2 class="heading-2" id="process-h">Three steps, live within 3 weeks</h2>
         <p class="body-3 mute">You run a business, so we keep your part short. Here is what each step needs from you and how long we take.</p>
       </div>
       <ol class="flow" id="flow"></ol>
@@ -995,9 +995,9 @@ rail.addEventListener('scroll', railBtns, {passive:true}); railBtns();
 
 /* ===== Process ===== */
 const flow = [
-  ['Tell us about your business','Message us on WhatsApp. We ask about your customers, your goals and any sites you like.','A short chat, plus your logo and photos if you have them','{{time_step1}}'],
-  ['Approve a fixed quote and design','You get a price and a timeline, then a design to review. Nothing is built until you say yes.','Review the design and send your changes','{{time_step2}}'],
-  ['Launch and take the keys','We put the site live on your domain, connect Google, and hand over every login and file.','A walkthrough call so you can edit it yourself','{{time_step3}}']
+  ['Tell us about your business','Message us on WhatsApp. We ask about your customers, your goals and any sites you like.','A short chat, plus your logo and photos if you have them','Within 1 day'],
+  ['Approve a fixed quote and design','You get a price and a timeline, then a design to review. Nothing is built until you say yes.','Review the design and send your changes','3 to 5 days'],
+  ['Launch and take the keys','We put the site live on your domain, connect Google, and hand over every login and file.','A walkthrough call so you can edit it yourself','10 to 14 days']
 ];
 $('flow').innerHTML = flow.map(([t,d,you,takes],i) => `<li class="rv"><span class="n title-3">${i+1}</span><h3 class="heading-6">${t}</h3><p class="body-6 mute">${d}</p>
   <dl class="cost body-6"><div><dt class="caption-4 mute">Your part</dt><dd>${you}</dd></div><div><dt class="caption-4 mute">We take</dt><dd>${tbd(takes)}</dd></div></dl></li>`).join('');
@@ -1033,16 +1033,16 @@ $('vs-rows').innerHTML = vs.map(([k,a,b]) => `
 
 /* ===== Pricing (fill the placeholders with your prices) ===== */
 const plans = [
-  {t:'Business website', inr:'{{price_site_inr}}', usd:'{{price_site_usd}}', f:['Up to 5 pages','Google Business Profile setup','WhatsApp and call buttons','{{site_extras}}']},
-  {t:'Shopify store', pop:1, inr:'{{price_store_inr}}', usd:'{{price_store_usd}}', f:['Custom theme design','Up to {{product_count}} products added','Payments and shipping set up','{{store_extras}}']},
-  {t:'Marketplace storefront', inr:'{{price_market_inr}}', usd:'{{price_market_usd}}', f:['Up to {{listing_count}} listings','Titles and descriptions written','Brand store page where available','{{market_extras}}']}
+  {t:'Business website', inr:['₹14,999','₹24,999'], usd:['$399','$699'], f:['Up to 5 pages','Google Business Profile setup','WhatsApp and call buttons','{{site_extras}}']},
+  {t:'Shopify store', pop:1, inr:['₹24,999','₹39,999'], usd:['$699','$999'], f:['Custom theme design','Up to {{product_count}} products added','Payments and shipping set up','{{store_extras}}']},
+  {t:'Marketplace storefront', inr:['₹13,999','₹20,999'], usd:['$349','$549'], f:['Up to {{listing_count}} listings','Titles and descriptions written','Brand store page where available','{{market_extras}}']}
 ];
 let currency = 'inr';
 const renderPlans = () => { $('plans').innerHTML = plans.map(p => `
   <article class="plan${p.pop?' pop':''}">
     ${p.pop?'<span class="badge caption-4">Most asked for</span>':''}
     <h3 class="heading-6">${p.t}</h3>
-    <div><span class="caption-5 mute">Starting at</span><p class="heading-4">${tbd(p[currency])}</p></div>
+    <div><span class="caption-5 mute">Starting at</span><p class="heading-4">${p[currency][0]}</p><span class="caption-5 mute">Up to ${p[currency][1]}, depending on scope</span></div>
     <ul>${checks(p.f)}</ul>
     <a class="btn ${p.pop?'btn-primary':'btn-ghost'} button-md" href="${waLink('Hi gotuffer, I would like a quote for a ' + p.t.toLowerCase() + '.')}" target="_blank" rel="noopener">Get a quote for this</a>
   </article>`).join(''); };
@@ -1055,7 +1055,7 @@ document.querySelectorAll('[data-cur]').forEach(b => b.addEventListener('click',
 
 /* ===== FAQ ===== */
 const faqs = [
-  ['How long does it take to build my website?', 'It depends on size. A typical business website takes {{timeline_site}} and a Shopify store takes {{timeline_store}}. You get a firm date along with your quote.'],
+  ['How long does it take to build my website?', 'Most projects go live within 3 weeks. Agreeing the brief takes about a day, the design takes 3 to 5 days, and building and launching takes 10 to 14 days. You get a firm date along with your quote.'],
   ['Do I own the website when it is done?', 'Yes. The domain, hosting and store accounts are in your name, and you receive every login and file. If you ever move on, you take everything with you.'],
   ['I do not have a logo or good photos yet. Can you still help?', 'Yes. We can set up a simple identity with colours, type and logo usage, and show you how to shoot clean product photos on a phone.'],
   ['Will my business show up on Google?', 'We set up what search engines need: page titles, descriptions, a sitemap, fast pages and your Google Business Profile, so you show up when people search your name and area. Ranking for competitive searches takes ongoing work, and we will tell you honestly what to expect.'],
